@@ -1,21 +1,18 @@
 /*
- 1. NOTE: THIS SCRIPT WILL MAKE PERMANENT CHANGES TO THE DATA IN TABLES, THEREFORE IT SHOULD BE EXECUTED ON A TRAINING/DEMO/TESTING POWERSCHOOL DATABASES, AND NOT ON THE LIVE/PRODUCTION DATABASE.
- 2. Description: This script is to anonymize Powerschool database in a non-production environment. 
- 3. How to run: the script can be run with SQL Command Line (SQL*Plus) 
-            a. cmd >> cd to the folder where the script resides
-            b. Connect to the database using PS user (i.e., sqlplus ps/pwd@ps-demo.ocsb.ca:1521/pstest4)
-            b. Run the script: @PS_dataset_anonymization_script.sql
-			d. Once the script is completed, review the results and check for any errors in the results.log file located in the same folder as the script.
- 4. Information to be anonymized: https://docs.google.com/spreadsheets/d/1BywZwu4vBhDkAYRZ6wGShy6sfuWk2USr/edit#gid=1998727151
- 5. Modification history:
-		Chloe Le   Feb 14, 2024  Completed the script
-		Chloe Le   Feb 23, 2024  Revise the script to improve the performance
-		Chloe Le   Mar 07, 2024  Anonymize teacher loginid and existing contacts that are not associated with any students
-		Chloe Le   Sep 04, 2024  Fix updating the field lastfirst in tables: students and users
-		Chloe Le   May 28, 2025  Anonymize student attendance comments
-		Chloe Le   Apr 13, 2026  Uncheck LDAP for all users except for CSS and AppAdmin
-		
-    
+ NOTE: THIS SCRIPT MAKES PERMANENT CHANGES TO TABLE DATA. EXECUTE IT ONLY ON A NON-PRODUCTION (TRAINING, DEMO, OR TESTING) POWERSCHOOL DATABASE—NEVER ON 
+THE LIVE PRODUCTION DATABASE.
+
+Description:Anonymizes a PowerSchool database in a non-production environment.
+
+How to run:Execute the script using SQL Command Line (SQL*Plus):
+  a. Open a command prompt and navigate to the script's directory:
+     cd <path_to_script_folder>
+  b. Connect to the database as the PS user:
+     sqlplus ps/<password>@ps-demo.ocsb.ca:1521/pstest4
+  c. Run the script:
+     @PS_dataset_anonymization_script.sql
+  d. Once complete, review the output and check for errors in results.log 
+     (located in the same directory as the script).
 */
 
 spool results.log
